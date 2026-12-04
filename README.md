@@ -2,6 +2,11 @@
 
 A 3D portrait endless-runner game built in **Unity 6 (`6000.6.4f1`)**, designed for mobile (Android / iOS) and playable on Windows.
 
+## Documentation
+
+- **Online (GitHub Pages)**: https://vibolsen.github.io/Subway-surf/Docs/
+- **Local**: [Docs/index.html](Docs/index.html)
+
 ## Requirements
 
 - **Unity Editor**: `6000.6.4f1` (configured in `ProjectSettings/ProjectVersion.txt`)
