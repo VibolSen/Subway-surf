@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Project Documentation</title>
+<meta name="description" content="Train Surfers (Subway-surf) Unity 6 project documentation.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html" aria-current="page"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Unity 6 project documentation · 3D Endless Runner</p>
+    <h1>TRAIN SURFERS <small style="font-size:.55em;font-weight:500">(Subway-surf)</small></h1>
+    <p class="lead">A complete 3D portrait endless-runner game upgraded from Unity 5.3.3f1 to <b>Unity 6 (6000.6.4f1)</b>. Sprint across 3 train lanes, dodge oncoming trains and barriers, collect coins and power-ups, and outrun the chaser.</p>
+    <div class="actions">
+      <a class="btn" href="phase-00.html">Start with Phase 0 →</a>
+      <a class="btn secondary" href="#modules">See all modules</a>
+    </div>
+  </div>
+  <img src="images/loading1080x1920.png" alt="Train Surfers loading screen artwork" style="max-height:360px;width:auto;object-fit:contain">
+</section>
+<div class="meta"><span><b>Unity</b><code>6000.6.4f1</code></span><span><b>Genre</b><code>3D Portrait Runner</code></span><span><b>Modules</b>10 game phases</span><span><b>Mode</b>Offline-ready</span></div>
+
+<h2 id="overview">What this project includes</h2>
+<p>Train Surfers is built for <b>Android, iOS (phone-only portrait)</b>, and playable on <b>Windows</b> (Editor Play Mode or <code>540×960</code> windowed Standalone). All Screen-Space Canvases use <code>CanvasScaler</code> (<code>Scale With Screen Size</code>, <code>Expand</code>) so the UI auto-resizes across all phone aspect ratios.</p>
+<div class="table-wrap"><table>
+  <tr><th>Scene / Folder</th><th>Role</th></tr>
+  <tr><td><code>Assets/Sceen/sceen.unity</code></td><td>Intro / splash scene before the main game loads.</td></tr>
+  <tr><td><code>Assets/Sceen/mainlv.unity</code></td><td>Main scene containing the procedural track, player, chaser, HUD, shop, and menus.</td></tr>
+  <tr><td><code>Assets/Script/</code></td><td>Gameplay, procedural map, items, camera, audio, save data, and UI scripts.</td></tr>
+  <tr><td><code>Assets/Editor/PhoneScreenSetup.cs</code></td><td>Editor tools for portrait phone auto-resizing and removing online UI buttons.</td></tr>
+  <tr><td><code>Packages/manifest.json</code></td><td>UPM dependencies including <code>com.unity.ugui</code> (<code>2.6.0</code>).</td></tr>
+</table></div>
+
+<h2 id="controls">Controls</h2>
+<div class="two-col">
+  <div class="panel">
+    <h3>Mobile (Touch)</h3>
+    <ul>
+      <li><b>Swipe Left / Right</b>: Switch between the 3 track lanes</li>
+      <li><b>Swipe Up</b>: Jump over low barriers or onto trains</li>
+      <li><b>Swipe Down</b>: Roll / slide under high barriers</li>
+      <li><b>Double Tap</b>: Activate hoverboard shield</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Windows / Unity Editor</h3>
+    <ul>
+      <li><b><code>A</code> / <code>D</code></b>: Move left / right</li>
+      <li><b><code>W</code></b>: Jump</li>
+      <li><b><code>S</code></b>: Roll / slide</li>
+      <li><b>Mouse</b>: Click-and-drag swipes + double-click for hoverboard</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="modules">Documentation Map</h2>
+<div class="table-wrap"><table>
+  <tr><th>Phase</th><th>Topic</th><th>Key Scripts / Files</th></tr>
+  <tr><td><a href="phase-00.html">Phase 0</a></td><td>Project setup &amp; Unity 6 migration</td><td><code>ProjectVersion.txt</code>, <code>manifest.json</code>, <code>PhoneScreenSetup.cs</code></td></tr>
+  <tr><td><a href="phase-01.html">Phase 1</a></td><td>Intro &amp; loading screen</td><td><code>sceen.unity</code>, <code>Showandhide.cs</code>, <code>UImanager.Loadingonthestart()</code></td></tr>
+  <tr><td><a href="phase-02.html">Phase 2</a></td><td>Main menu, shop &amp; save data</td><td><code>UImanager.cs</code>, <code>Canvatbuyshop.cs</code>, <code>managerdata.cs</code></td></tr>
+  <tr><td><a href="phase-03.html">Phase 3</a></td><td>Procedural tracks &amp; trains</td><td><code>Makesupway.cs</code>, <code>Makeship.cs</code>, <code>mapitro.cs</code>, <code>Cotdien.cs</code></td></tr>
+  <tr><td><a href="phase-04.html">Phase 4</a></td><td>Player movement &amp; input</td><td><code>Playermuving.cs</code>, <code>SwipeControls.cs</code>, <code>input.cs</code></td></tr>
+  <tr><td><a href="phase-05.html">Phase 5</a></td><td>Camera &amp; chaser police</td><td><code>Camerafolow.cs</code>, <code>Perencamera.cs</code>, <code>emty.cs</code>, <code>folow.cs</code></td></tr>
+  <tr><td><a href="phase-06.html">Phase 6</a></td><td>Coins, power-ups &amp; hoverboard</td><td><code>coin.cs</code>, <code>Manageritem.cs</code>, <code>Intheitem.cs</code>, <code>Shipmuving.cs</code></td></tr>
+  <tr><td><a href="phase-07.html">Phase 7</a></td><td>Gameplay HUD, pause &amp; game over</td><td><code>Pausegame.cs</code>, <code>inthepanelpause.cs</code>, <code>Delaystart.cs</code>, <code>NewHighscore.cs</code></td></tr>
+  <tr><td><a href="phase-08.html">Phase 8</a></td><td>Audio, VFX &amp; offline mode</td><td><code>Soundmanager.cs</code>, <code>GoogleMobileAdsScript.cs</code>, <code>fb.cs</code>, <code>BuyADS.cs</code></td></tr>
+  <tr><td><a href="phase-09.html">Phase 9</a></td><td>Build, video recording &amp; GitHub</td><td><code>Build Profiles</code>, Unity Recorder, <code>.gitignore</code>, <code>README.md</code></td></tr>
+</table></div>
+
+<nav class="pager" aria-label="Page navigation"><span></span><a class="next" href="phase-00.html">Phase 0: Project setup &amp; Unity 6 migration →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

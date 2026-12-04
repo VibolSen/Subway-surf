@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Troubleshooting</title>
+<meta name="description" content="Troubleshooting Unity 6 upgrade and runtime issues.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html" aria-current="page"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Help</p>
+<h1>Troubleshooting</h1>
+<p class="lead">Real issues encountered while upgrading this Unity 5.3.3f1 project to Unity 6 (6000.6.4f1) and how each one is fixed.</p>
+
+<h2 id="version">Unity Hub asks to install 5.3.3f1</h2>
+<p><b>Cause:</b> <code>ProjectSettings/ProjectVersion.txt</code> still listed <code>5.3.3f1</code>.</p>
+<p><b>Fix:</b> Updated <code>m_EditorVersion</code> to <code>6000.6.4f1</code> to match the installed Unity 6.6 Editor.</p>
+
+<h2 id="ugui">UnityEngine.UI / Image / Text not found (CS0234 / CS0246)</h2>
+<p><b>Cause:</b> Unity 5.3 included uGUI as a built-in DLL, whereas Unity 6 loads it via UPM.</p>
+<p><b>Fix:</b> Added <code>"com.unity.ugui": "2.6.0"</code> to <code>Packages/manifest.json</code>.</p>
+
+<h2 id="obsolete">Safe Mode on open (CS0619 obsolete APIs)</h2>
+<p><b>Cause:</b> Deprecated Unity 5.3 APIs (<code>Graphics.DrawProceduralIndirect</code>, <code>GameObject.active</code>, <code>Animator.Stop()</code>, <code>BuildTarget.iPhone</code>, <code>PlayerSettings.bundleIdentifier</code>, <code>TextureImporterFormat.AutomaticTruecolor</code>).</p>
+<p><b>Fix:</b> Updated all 10 affected scripts to Unity 6 equivalents so compilation exits with <code>0</code> errors.</p>
+
+<h2 id="aspect">UI looks stretched in the Game view</h2>
+<p><b>Cause:</b> Game view was set to <code>Free Aspect</code> inside a wide landscape panel.</p>
+<p><b>Fix:</b> Select <code>1920x1080 Portrait</code> or <code>16:9 Portrait</code> in the Game view aspect dropdown. All Screen-Space <code>CanvasScaler</code>s are configured with <code>ScaleWithScreenSize</code> (<code>Expand</code>).</p>
+
+<h2 id="loading">Stuck on LOADING... or "No internet connection" popup</h2>
+<p><b>Cause:</b> Old <code>http://google.com</code> checks were blocked by Unity 6, and <code>Loadingonthestart()</code> used scaled <code>WaitForSeconds(0.05f)</code>.</p>
+<p><b>Fix:</b> Switched <code>Loadingonthestart()</code> to <code>WaitForSecondsRealtime(0.01f)</code> and stubbed <code>GoogleMobileAdsScript.cs</code>, <code>fb.cs</code>, and <code>BuyADS.cs</code> for offline play.</p>
+
+<h2 id="batching">Dynamic Batching red error in Console</h2>
+<p><b>Cause:</b> Unity 6 removed Dynamic Batching in favor of GPU Instancing.</p>
+<p><b>Fix:</b> Go to <b><code>Edit &gt; Project Settings &gt; Player &gt; Other Settings</code></b> and uncheck <b>Dynamic Batching</b>.</p>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-09.html">← Phase 9: Build, recording &amp; GitHub</a><a class="next" href="glossary.html">Glossary →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

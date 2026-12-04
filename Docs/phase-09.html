@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Phase 9: Build, recording &amp; GitHub</title>
+<meta name="description" content="Building, MP4 recording, and Git workflow.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html" aria-current="page"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Phase 9</p>
+<h1>Build, video recording &amp; GitHub</h1>
+<p class="lead">Exporting playable builds for Android and Windows, capturing clean 1080×1920 MP4 gameplay videos, and keeping your GitHub repository clean.</p>
+
+<nav class="toc" aria-label="Steps on this page"><strong>On this page</strong><ol>
+  <li><a href="#step-1">Exporting a build</a></li>
+  <li><a href="#step-2">Recording gameplay video (MP4)</a></li>
+  <li><a href="#step-3">GitHub &amp; .gitignore</a></li>
+</ol></nav>
+
+<h2 id="step-1"><span class="step">1</span>Exporting a build</h2>
+<ol class="steps">
+  <li>Open <b><code>File &gt; Build Profiles</code></b>.</li>
+  <li>Verify <code>Assets/Sceen/sceen.unity</code> and <code>Assets/Sceen/mainlv.unity</code> are checked in the <b>Scene List</b>.</li>
+  <li>For <b>Windows</b>: select Windows, click <b>Build</b>, and save to <code>Builds/Windows/</code> (launches at <code>540×960</code> portrait windowed).</li>
+  <li>For <b>Android</b>: select Android, check <b>Project Settings &gt; Player &gt; Publishing Settings</b> (use debug keystore or point Custom Keystore to <code>Subway-surf.keystore</code>), then click <b>Build</b> to export an <code>.apk</code>.</li>
+</ol>
+
+<h2 id="step-2"><span class="step">2</span>Recording gameplay video (MP4)</h2>
+<ol class="steps">
+  <li>Install <b>Recorder</b> (<code>com.unity.recorder</code>) from <b>Package Manager &gt; Unity Registry</b>.</li>
+  <li>Open <b><code>Window &gt; General &gt; Recorder &gt; Recorder Window</code></b>.</li>
+  <li>Add a <b>Movie</b> recorder: Source = <code>Game View</code>, Output Resolution = <code>1080x1920</code>, Codec = <code>H.264 MP4</code>, Target FPS = <code>30</code> or <code>60</code>.</li>
+  <li>Click <b>START RECORDING</b>, play your run, then click <b>STOP RECORDING</b> to save to <code>Recordings/</code>.</li>
+</ol>
+
+<h2 id="step-3"><span class="step">3</span>GitHub &amp; .gitignore</h2>
+<p>The root <code>.gitignore</code> excludes <code>Library/</code>, <code>Temp/</code>, <code>Logs/</code>, <code>UserSettings/</code>, <code>Builds/</code>, <code>Recordings/</code>, <code>*.csproj</code>, <code>*.sln</code>, and <code>*.keystore</code> while keeping <code>Assets/</code>, <code>Packages/</code>, <code>ProjectSettings/</code>, <code>Docs/</code>, and <code>README.md</code>.</p>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-08.html">← Phase 8: Audio, VFX &amp; offline mode</a><a class="next" href="troubleshooting.html">Troubleshooting →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

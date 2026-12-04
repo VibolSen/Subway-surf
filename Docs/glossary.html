@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Glossary</title>
+<meta name="description" content="A-Z glossary of Train Surfers and Unity 6 terms.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html" aria-current="page"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Reference</p>
+<h1>Glossary</h1>
+<p class="lead">Key Unity 6 and Train Surfers terms used across these docs.</p>
+
+<div class="table-wrap"><table>
+  <tr><th>Term</th><th>Meaning in this project</th></tr>
+  <tr><td><code>CanvasScaler</code></td><td>UI component set to <code>ScaleWithScreenSize</code> (<code>Expand</code>) so menus auto-resize across phone aspect ratios.</td></tr>
+  <tr><td><code>Coroutine</code></td><td>Unity <code>IEnumerator</code> method (such as <code>Loadingonthestart()</code>) that yields across frames or timers.</td></tr>
+  <tr><td><code>LayerCullDistances</code></td><td>Per-layer camera draw distance optimization used in <code>Camerafolow.cs</code>.</td></tr>
+  <tr><td><code>Manageritem</code></td><td>Static state class tracking active power-ups (<code>giay</code>, <code>x2coin</code>, <code>hutcoin</code>, <code>baycoin</code>, <code>van</code>).</td></tr>
+  <tr><td><code>Makesupway</code></td><td>Procedural pool manager spawning railway tracks, trains, barriers, and coin trails.</td></tr>
+  <tr><td><code>PlayerPrefs</code></td><td>Local key-value storage used by <code>managerdata.cs</code> to save coins, keys, hoverboards, and high scores.</td></tr>
+  <tr><td><code>Playermuving</code></td><td>Main player controller managing lane switching, jumping, rolling, speed, and collisions.</td></tr>
+  <tr><td><code>Time.timeScale</code></td><td>Simulation speed multiplier; set to <code>0</code> when paused and restored by <code>Delaystart.cs</code>.</td></tr>
+  <tr><td><code>UPM</code></td><td>Unity Package Manager (<code>Packages/manifest.json</code>), providing <code>com.unity.ugui</code> and <code>com.unity.recorder</code>.</td></tr>
+  <tr><td><code>WaitForSecondsRealtime</code></td><td>Coroutine wait unaffected by <code>Time.timeScale</code>, used in <code>UImanager.Loadingonthestart()</code>.</td></tr>
+</table></div>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="troubleshooting.html">← Troubleshooting</a><span></span></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

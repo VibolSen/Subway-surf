@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Phase 6: Coins, power-ups &amp; hoverboard</title>
+<meta name="description" content="Collectibles, power-up timers, and hoverboard.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html" aria-current="page"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Phase 6</p>
+<h1>Coins, power-ups &amp; hoverboard</h1>
+<p class="lead">Collectible coins, coin magnets, 2x multipliers, super sneakers, jetpacks, and the double-tap hoverboard shield.</p>
+
+<nav class="toc" aria-label="Steps on this page"><strong>On this page</strong><ol>
+  <li><a href="#step-1">Item &amp; power-up scripts</a></li>
+  <li><a href="#how">How Manageritem tracks state</a></li>
+  <li><a href="#play">▶ Press Play</a></li>
+</ol></nav>
+
+<h2 id="step-1"><span class="step">1</span>Item &amp; power-up scripts</h2>
+<div class="table-wrap"><table>
+  <tr><th>Script</th><th>Role</th></tr>
+  <tr><td><code>Assets/Script/item/Manageritem.cs</code></td><td>Holds active power-up flags: <code>giay</code> (super sneakers), <code>x2coin</code>, <code>hutcoin</code> (magnet), <code>baycoin</code> / <code>baylongcoin</code> (jetpack), and <code>van</code> (hoverboard).</td></tr>
+  <tr><td><code>Assets/Script/item/coin.cs</code></td><td>Coin pickup, rotation, and magnet attraction toward the player.</td></tr>
+  <tr><td><code>Assets/Script/item/Intheitem.cs</code></td><td>Handles power-up trigger collisions and spawns UI timer bars.</td></tr>
+  <tr><td><code>Assets/Script/player/Onhaveitemgiay.cs</code></td><td>High-jump boost while Super Sneakers (<code>giay</code>) are active.</td></tr>
+  <tr><td><code>Assets/Script/item/Shipmuving.cs</code></td><td>Moves oncoming trains toward the player.</td></tr>
+</table></div>
+
+<h2 id="how"><span class="step">2</span>How Manageritem tracks state</h2>
+<pre data-file="Assets/Script/item/Manageritem.cs"><code>public static bool giay;
+public static bool x2coin;
+public static bool hutcoin;
+public static bool baycoin;
+public static bool van;
+public static bool baylongcoin;</code></pre>
+<ul>
+  <li>Each power-up activates a static flag and starts a timed UI slider coroutine in <code>UImanager</code> (duration scales with shop upgrade level in <code>managerdata</code>).</li>
+  <li>On crash, <code>DeleteAllItemWendie()</code> resets all active power-up flags cleanly.</li>
+</ul>
+
+<h2 id="play"><span class="step">3</span>▶ Press Play</h2>
+<div class="check">
+<p><b>You should see:</b></p>
+<ul>
+  <li>Double-clicking / double-tapping activates the hoverboard and protects you from one crash.</li>
+  <li>Picking up a magnet pulls nearby coins toward the player; picking up a jetpack launches you into the sky coin trail.</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-05.html">← Phase 5: Camera &amp; chaser police</a><a class="next" href="phase-07.html">Phase 7: Gameplay HUD, pause &amp; game over →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

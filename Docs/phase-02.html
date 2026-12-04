@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Phase 2: Main menu, shop &amp; save data</title>
+<meta name="description" content="Home menu, shop UI, and PlayerPrefs persistence.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html" aria-current="page"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Phase 2</p>
+<h1>Main menu, shop &amp; save data</h1>
+<p class="lead">The Home Screen (<code>panelmain</code>), character/item shop (<code>Canvatbuyshop.cs</code>), and persistent local save storage using <code>PlayerPrefs</code> (<code>managerdata.cs</code>).</p>
+
+<nav class="toc" aria-label="Steps on this page"><strong>On this page</strong><ol>
+  <li><a href="#step-1">Home screen &amp; shop components</a></li>
+  <li><a href="#how">How save data works</a></li>
+  <li><a href="#play">▶ Press Play</a></li>
+</ol></nav>
+
+<h2 id="step-1"><span class="step">1</span>Home screen &amp; shop components</h2>
+<div class="table-wrap"><table>
+  <tr><th>Script / Object</th><th>Responsibility</th></tr>
+  <tr><td><code>UImanager.panelmain</code></td><td>Home Screen UI showing Play button (<code>btnplay</code>), high score, coin, key, and hoverboard counts.</td></tr>
+  <tr><td><code>UImanager.showsetting</code></td><td>Settings popup (toggles sound on/off via <code>managerdata</code>).</td></tr>
+  <tr><td><code>UImanager.shoppanel</code> / <code>Canvatbuyshop.cs</code></td><td>Shop panel for buying characters, hoverboards, and upgrading power-up durations.</td></tr>
+  <tr><td><code>managerdata.cs</code></td><td>Singleton (<code>managerdata.manager</code>) managing <code>PlayerPrefs</code> keys for coins, keys, hoverboards, high score, and upgrades.</td></tr>
+</table></div>
+
+<h2 id="how"><span class="step">2</span>How save data works</h2>
+<pre data-file="Assets/Script/data/managerdata.cs"><code>void Awake()
+{
+    loaddata();
+    play = 1;
+    manager = this;
+    loadatalvitem();
+    loaditemvan();
+    Datacharacter();
+    PlayerPrefs.Save();
+    PlayerPrefs.SetInt("coinmuving", 0);
+    PlayerPrefs.Save();
+}</code></pre>
+<ul>
+  <li>On first launch, <code>loaddata()</code> initializes <code>"key"</code>, <code>"coin"</code>, <code>"coinmuving"</code>, and <code>"van"</code> in <code>PlayerPrefs</code> if missing.</li>
+  <li><code>UImanager.awakemainmenu()</code> reads these values into <code>showvan</code>, <code>showcoin</code>, and <code>showkey</code>.</li>
+</ul>
+
+<h2 id="play"><span class="step">3</span>▶ Press Play</h2>
+<div class="check">
+<p><b>You should see:</b></p>
+<ul>
+  <li>The Home Screen displays your saved coin, key, and hoverboard totals.</li>
+  <li>Opening the Shop lets you browse characters/upgrades and spend collected coins.</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-01.html">← Phase 1: Intro &amp; loading screen</a><a class="next" href="phase-03.html">Phase 3: Procedural tracks &amp; trains →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

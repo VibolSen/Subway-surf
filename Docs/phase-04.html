@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Phase 4: Player movement &amp; input</title>
+<meta name="description" content="Player controller, swipe detection, and keyboard controls.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html" aria-current="page"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Phase 4</p>
+<h1>Player movement &amp; input</h1>
+<p class="lead">3-lane character movement, jumping, rolling, and unified touch-swipe + mouse + keyboard controls.</p>
+
+<nav class="toc" aria-label="Steps on this page"><strong>On this page</strong><ol>
+  <li><a href="#step-1">Player &amp; input scripts</a></li>
+  <li><a href="#how">How controls work</a></li>
+  <li><a href="#play">▶ Press Play</a></li>
+</ol></nav>
+
+<h2 id="step-1"><span class="step">1</span>Player &amp; input scripts</h2>
+<div class="table-wrap"><table>
+  <tr><th>Script</th><th>Role</th></tr>
+  <tr><td><code>Assets/Script/player/Playermuving.cs</code></td><td>Core runner controller: forward speed (<code>speedmuving</code>), lane switching, jump, roll, collisions, and <code>W/A/S/D</code> keys.</td></tr>
+  <tr><td><code>Assets/Script/Effcts/SwipeControls.cs</code></td><td>Detects mouse/touch drag direction (<code>Jump</code>, <code>Duck</code>, <code>Left</code>, <code>Right</code>) and triggers player coroutines.</td></tr>
+  <tr><td><code>Assets/Script/player/input.cs</code></td><td>Detects double-tap / double-click to activate the hoverboard (<code>Manageritem.van</code>).</td></tr>
+  <tr><td><code>Assets/Script/player/IKanimation.cs</code></td><td>Handles character IK &amp; animation poses.</td></tr>
+</table></div>
+
+<h2 id="how"><span class="step">2</span>How controls work</h2>
+<pre data-file="Assets/Script/Effcts/SwipeControls.cs"><code>switch (getSwipeDirection())
+{
+    case SwipeDirection.Duck:
+        Playermuving.player.StartCoroutine(Playermuving.player.Muvingdow());
+        break;
+    case SwipeDirection.Jump:
+        Playermuving.player.Jump();
+        break;
+    case SwipeDirection.Right:
+        Playermuving.player.StartCoroutine(Playermuving.player.Muvingleft());
+        break;
+    case SwipeDirection.Left:
+        Playermuving.player.StartCoroutine(Playermuving.player.Muvingright());
+        break;
+}</code></pre>
+<ul>
+  <li><code>SwipeControls</code> uses <code>Input.GetMouseButtonDown(0)</code> and <code>Input.mousePosition</code>, so both mobile touch and Windows mouse drags work seamlessly.</li>
+  <li><code>Playermuving.cs</code> also checks <code>Input.GetKeyDown(KeyCode.W/A/S/D)</code> for keyboard play on PC.</li>
+</ul>
+
+<h2 id="play"><span class="step">3</span>▶ Press Play</h2>
+<div class="check">
+<p><b>You should see:</b></p>
+<ul>
+  <li>Tap <b>Play</b> on the menu, then press <code>A</code>/<code>D</code> (or swipe left/right) to switch lanes, <code>W</code> (swipe up) to jump, and <code>S</code> (swipe down) to roll.</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-03.html">← Phase 3: Procedural tracks &amp; trains</a><a class="next" href="phase-05.html">Phase 5: Camera &amp; chaser police →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>

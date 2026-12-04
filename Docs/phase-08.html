@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAIN SURFERS – Phase 8: Audio, VFX &amp; offline mode</title>
+<meta name="description" content="Sound manager, VFX, and offline stubs.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/docs.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">TS</span>TRAIN SURFERS <small>Subway-surf Docs</small></a>
+  <nav class="header-links" aria-label="Quick links">
+    <a class="hide-sm" href="index.html">Overview</a>
+    <a href="troubleshooting.html">Help</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Site navigation">
+<h2>Start</h2><ul>
+<li><a href="index.html"><span class="num">★</span><span class="label">Overview</span></a></li>
+</ul>
+<h2>Modules / Phases</h2><ul>
+<li><a href="phase-00.html"><span class="num">0</span><span class="label">Project setup &amp; Unity 6 migration</span></a></li>
+<li><a href="phase-01.html"><span class="num">1</span><span class="label">Intro &amp; loading screen</span></a></li>
+<li><a href="phase-02.html"><span class="num">2</span><span class="label">Main menu, shop &amp; save data</span></a></li>
+<li><a href="phase-03.html"><span class="num">3</span><span class="label">Procedural tracks &amp; trains</span></a></li>
+<li><a href="phase-04.html"><span class="num">4</span><span class="label">Player movement &amp; input</span></a></li>
+<li><a href="phase-05.html"><span class="num">5</span><span class="label">Camera &amp; chaser police</span></a></li>
+<li><a href="phase-06.html"><span class="num">6</span><span class="label">Coins, power-ups &amp; hoverboard</span></a></li>
+<li><a href="phase-07.html"><span class="num">7</span><span class="label">Gameplay HUD, pause &amp; game over</span></a></li>
+<li><a href="phase-08.html" aria-current="page"><span class="num">8</span><span class="label">Audio, VFX &amp; offline mode</span></a></li>
+<li><a href="phase-09.html"><span class="num">9</span><span class="label">Build, recording &amp; GitHub</span></a></li>
+</ul>
+<h2>Help</h2><ul>
+<li><a href="troubleshooting.html"><span class="num">?</span><span class="label">Troubleshooting</span></a></li>
+<li><a href="glossary.html"><span class="num">A–Z</span><span class="label">Glossary</span></a></li>
+</ul>
+</aside>
+<main>
+<div class="content">
+
+<p class="eyebrow">TRAIN SURFERS · Phase 8</p>
+<h1>Audio, VFX &amp; offline mode</h1>
+<p class="lead">Background music, coin pitch-ramping SFX, crash effects, and the offline stubs replacing AdMob and Facebook SDK calls.</p>
+
+<nav class="toc" aria-label="Steps on this page"><strong>On this page</strong><ol>
+  <li><a href="#step-1">Audio &amp; VFX scripts</a></li>
+  <li><a href="#step-2">Offline mode stubs</a></li>
+  <li><a href="#play">▶ Press Play</a></li>
+</ol></nav>
+
+<h2 id="step-1"><span class="step">1</span>Audio &amp; VFX scripts</h2>
+<div class="table-wrap"><table>
+  <tr><th>Script</th><th>Role</th></tr>
+  <tr><td><code>Assets/Script/Sound/Soundmanager.cs</code></td><td>Singleton playing background music, police siren, slide, coin pickup, power-up, UI click, and high-score audio (respecting <code>managerdata.manager.getsetting()</code>).</td></tr>
+  <tr><td><code>Assets/Script/Sound/MUvingSound.cs</code></td><td>Audio helpers for movement SFX.</td></tr>
+  <tr><td><code>Assets/Script/other/Effectswendie.cs</code></td><td>Crash/death visual effects.</td></tr>
+</table></div>
+
+<h2 id="step-2"><span class="step">2</span>Offline mode stubs</h2>
+<p>To allow pure offline play without "No internet connection" popups or null-reference errors:</p>
+<ul>
+  <li><code>Assets/Script/dmodA/GoogleMobileAdsScript.cs</code>: Replaced with an offline no-op stub (<code>ADS_Video_GetIsloaded()</code> returns <code>false</code>).</li>
+  <li><code>Assets/Script/Facebooktop/fb.cs</code> &amp; <code>Assets/Script/Ui/BuyADS.cs</code>: Disabled <code>FB.Init</code>, <code>WWW</code> internet checks, and popup animations.</li>
+  <li><code>PhoneScreenSetup.RemoveOnlineUIButtons()</code>: Editor menu command (<code>Tools &gt; Remove Online UI Buttons</code>) removes the <code>Log in</code>, <code>Daily Video</code>, <code>Facebook</code>, and <code>More Games</code> buttons from <code>mainlv.unity</code>.</li>
+</ul>
+
+<h2 id="play"><span class="step">3</span>▶ Press Play</h2>
+<div class="check">
+<p><b>You should see:</b></p>
+<ul>
+  <li>Music and SFX play cleanly (and can be muted in Settings).</li>
+  <li>No network errors or "No internet connection" popups ever appear.</li>
+</ul>
+</div>
+
+<nav class="pager" aria-label="Page navigation"><a class="prev" href="phase-07.html">← Phase 7: Gameplay HUD, pause &amp; game over</a><a class="next" href="phase-09.html">Phase 9: Build, recording &amp; GitHub →</a></nav>
+<footer>
+  <p>Train Surfers (Subway-surf) · Unity <code>6000.6.4f1</code> Documentation</p>
+</footer>
+</div>
+</main>
+</div>
+</body>
+</html>
